@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atul's World — Interactive Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; background: #040408; font-family: 'Montserrat', sans-serif; }
+    canvas { display: block; }
+
+    /* ── TITLE SCREEN ── */
+    #title-screen {
+      position: fixed; inset: 0; z-index: 200;
+      background: #040408;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 20px;
+      transition: opacity 1s ease;
+    }
+    #title-screen.fade-out { opacity: 0; pointer-events: none; }
+    .t-logo { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem,6vw,4rem); color: #f5f0e8; }
+    .t-logo em { color: #c9a84c; font-style: italic; }
+    .t-sub { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: #555; }
+    .t-divider { width: 60px; height: 1px; background: linear-gradient(90deg,transparent,#c9a84c,transparent); }
+    .t-desc { font-size: 0.82rem; color: rgba(245,240,232,0.45); text-align: center; line-height: 1.9; max-width: 380px; }
+    .t-desc strong { color: #c9a84c; font-weight: 600; }
+    .t-btn {
+      margin-top: 8px; padding: 14px 44px;
+      background: #c9a84c; color: #040408;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .t-btn:hover { background: #e2c97e; transform: translateY(-2px); }
+
+    /* ── HUD ── */
+    #project-hud {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+      width: min(440px, 90vw);
+      background: rgba(4,4,8,0.92);
+      border: 1px solid rgba(201,168,76,0.35);
+      backdrop-filter: blur(16px);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    #project-hud.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: all; }
+    #hud-img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .hud-body { padding: 14px 18px 16px; }
+    .hud-cat { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: #c9a84c; margin-bottom: 5px; }
+    .hud-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: #f5f0e8; margin-bottom: 3px; }
+    .hud-sub { font-size: 0.76rem; color: #666; }
+
+    /* ── CONTROLS HINT ── */
+    #controls-hint {
+      position: fixed; top: 20px; right: 20px;
+      background: rgba(4,4,8,0.82); border: 1px solid rgba(201,168,76,0.2);
+      backdrop-filter: blur(10px); padding: 14px 18px;
+      font-size: 0.68rem; color: #555; letter-spacing: 0.08em;
+    }
+    #controls-hint div { margin: 3px 0; }
+    #controls-hint span { color: #c9a84c; }
+
+    /* ── BACK LINK ── */
+    #back {
+      position: fixed; top: 20px; left: 20px;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #c9a84c; text-decoration: none;
+      background: rgba(4,4,8,0.82); border: 1px solid rgba(201,168,76,0.25);
+      padding: 10px 20px; backdrop-filter: blur(10px); transition: background 0.3s;
+    }
+    #back:hover { background: rgba(201,168,76,0.1); }
+
+    /* ── SPEEDOMETER ── */
+    #speedo {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 72px; height: 72px;
+      border: 2px solid rgba(201,168,76,0.3); border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(4,4,8,0.82); backdrop-filter: blur(10px);
+    }
+    #speed-val { font-size: 1.15rem; font-weight: 600; color: #c9a84c; line-height: 1; }
+    #speed-lbl { font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; color: #444; }
+
+    /* ── MINI MAP ── */
+    #minimap {
+      position: fixed; bottom: 28px; right: 118px;
+      width: 90px; height: 90px;
+      background: rgba(4,4,8,0.82); border: 1px solid rgba(201,168,76,0.2);
+      backdrop-filter: blur(6px); overflow: hidden;
+    }
+    #minimap canvas { display: block; }
+
+    /* ── MOBILE BUTTONS ── */
+    #mobile-pad {
+      position: fixed; bottom: 24px; left: 24px;
+      display: none;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 52px);
+      gap: 5px;
+    }
+    @media (max-width: 768px) { #mobile-pad { display: grid; } #controls-hint { display: none; } }
+    .mkey {
+      width: 52px; height: 52px;
+      background: rgba(4,4,8,0.85); border: 1px solid rgba(201,168,76,0.3);
+      color: #c9a84c; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 4px; user-select: none; touch-action: none; cursor: pointer;
+    }
+    .mkey:active { background: rgba(201,168,76,0.15); }
+    .mkey.empty { visibility: hidden; }
+  </style>
+</head>
+<body>
+
+<!-- Title screen -->
+<div id="title-screen">
+  <div class="t-logo">Atul's <em>World</em></div>
+  <div class="t-sub">Interactive Portfolio Experience</div>
+  <div class="t-divider"></div>
+  <div class="t-desc">
+    Drive around and explore my creative universe.<br>
+    Approach the <strong>glowing stations</strong> to discover projects.<br>
+    <strong>5 projects</strong> hidden across the map.
+  </div>
+  <button class="t-btn" id="startBtn">Enter The World</button>
+</div>
+
+<!-- UI Chrome -->
+<a href="index.html" id="back">← Portfolio</a>
+<div id="controls-hint">
+  <div><span>W / ↑</span> — Accelerate</div>
+  <div><span>S / ↓</span> — Brake / Reverse</div>
+  <div><span>A D / ← →</span> — Steer</div>
+</div>
+<div id="speedo"><div id="speed-val">0</div><div id="speed-lbl">km/h</div></div>
+<div id="minimap"><canvas id="mmCanvas" width="90" height="90"></canvas></div>
+
+<!-- Project HUD -->
+<div id="project-hud">
+  <img id="hud-img" src="" alt="" />
+  <div class="hud-body">
+    <div class="hud-cat" id="hud-cat"></div>
+    <div class="hud-title" id="hud-title"></div>
+    <div class="hud-sub" id="hud-sub"></div>
+  </div>
+</div>
+
+<!-- Mobile controls -->
+<div id="mobile-pad">
+  <div class="mkey empty"></div>
+  <div class="mkey" id="kb-up">↑</div>
+  <div class="mkey empty"></div>
+  <div class="mkey" id="kb-left">←</div>
+  <div class="mkey" id="kb-down">↓</div>
+  <div class="mkey" id="kb-right">→</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════
+// SCENE SETUP
+// ═══════════════════════════════════════════
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x040408);
+scene.fog = new THREE.Fog(0x040408, 45, 200);
+
+const W = () => window.innerWidth;
+const H = () => window.innerHeight;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(W(), H());
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const camera = new THREE.PerspectiveCamera(60, W() / H(), 0.1, 300);
+camera.position.set(0, 6, -12);
+
+window.addEventListener('resize', () => {
+  camera.aspect = W() / H();
+  camera.updateProjectionMatrix();
+  renderer.setSize(W(), H());
+});
+
+// ═══════════════════════════════════════════
+// LIGHTING
+// ═══════════════════════════════════════════
+scene.add(new THREE.AmbientLight(0x0d1122, 1.2));
+
+const moon = new THREE.DirectionalLight(0x8899cc, 0.6);
+moon.position.set(-30, 60, -30);
+moon.castShadow = true;
+moon.shadow.mapSize.set(1024, 1024);
+moon.shadow.camera.near = 1; moon.shadow.camera.far = 200;
+moon.shadow.camera.left = moon.shadow.camera.bottom = -70;
+moon.shadow.camera.right = moon.shadow.camera.top = 70;
+scene.add(moon);
+
+// ═══════════════════════════════════════════
+// GROUND
+// ═══════════════════════════════════════════
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(400, 400),
+  new THREE.MeshStandardMaterial({ color: 0x060610, roughness: 0.95 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Gold grid overlay
+const grid = new THREE.GridHelper(400, 70, 0xc9a84c, 0x111122);
+grid.position.y = 0.006;
+grid.material.transparent = true;
+grid.material.opacity = 0.18;
+scene.add(grid);
+
+// Spawn platform circle
+const spawnRing = new THREE.Mesh(
+  new THREE.TorusGeometry(4, 0.08, 8, 64),
+  new THREE.MeshStandardMaterial({ color: 0xc9a84c, emissive: 0xc9a84c, emissiveIntensity: 0.8 })
+);
+spawnRing.rotation.x = Math.PI / 2;
+spawnRing.position.y = 0.04;
+scene.add(spawnRing);
+
+// ═══════════════════════════════════════════
+// STARS
+// ═══════════════════════════════════════════
+{
+  const geo = new THREE.BufferGeometry();
+  const verts = [];
+  for (let i = 0; i < 4000; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const r = 100 + Math.random() * 150;
+    const h = 10 + Math.random() * 120;
+    verts.push(Math.cos(theta) * r, h, Math.sin(theta) * r);
+  }
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  scene.add(new THREE.Points(geo, new THREE.PointsMaterial({
+    color: 0xffffff, size: 0.3, sizeAttenuation: true, transparent: true, opacity: 0.75
+  })));
+}
+
+// ═══════════════════════════════════════════
+// CAR
+// ═══════════════════════════════════════════
+function buildCar() {
+  const g = new THREE.Group();
+  const M = (geo, col, met, rou) =>
+    new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, metalness: met ?? 0.5, roughness: rou ?? 0.5 }));
+
+  const GOLD = 0xc9a84c, DARK = 0x111118, RUBBER = 0x0e0e0e, GLASS = 0x223344, WHITE = 0xffffcc, RED = 0xff1100;
+
+  // Body
+  const body = M(new THREE.BoxGeometry(2, 0.52, 4.4), GOLD, 0.88, 0.12);
+  body.position.y = 0.42; body.castShadow = true; g.add(body);
+
+  // Hood
+  const hood = M(new THREE.BoxGeometry(1.88, 0.18, 1.1), GOLD, 0.88, 0.12);
+  hood.position.set(0, 0.74, 1.4); g.add(hood);
+
+  // Cabin
+  const cabin = M(new THREE.BoxGeometry(1.72, 0.64, 2.1), GOLD, 0.88, 0.12);
+  cabin.position.set(0, 0.98, -0.18); cabin.castShadow = true; g.add(cabin);
+
+  // Glass
+  const glM = new THREE.MeshStandardMaterial({ color: GLASS, transparent: true, opacity: 0.55, metalness: 0.3, roughness: 0.1 });
+  const mkGlass = (w, h, d, x, y, z) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), glM);
+    m.position.set(x, y, z); g.add(m);
+  };
+  mkGlass(1.74, 0.55, 0.08, 0, 0.98, 0.9);  // front
+  mkGlass(1.74, 0.55, 0.08, 0, 0.98, -1.26); // rear
+  mkGlass(0.08, 0.5, 1.18, 0.87, 0.98, -0.18);  // left
+  mkGlass(0.08, 0.5, 1.18, -0.87, 0.98, -0.18); // right
+
+  // Spoiler
+  const sp = M(new THREE.BoxGeometry(1.82, 0.11, 0.44), DARK, 0.7, 0.3);
+  sp.position.set(0, 1.46, -2.2); g.add(sp);
+  [0.88, -0.88].forEach(x => {
+    const leg = M(new THREE.BoxGeometry(0.1, 0.4, 0.1), DARK, 0.7, 0.3);
+    leg.position.set(x, 1.24, -2.1); g.add(leg);
+  });
+
+  // Wheels
+  const wGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.3, 20);
+  const rimGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.32, 8);
+  const wMat = new THREE.MeshStandardMaterial({ color: RUBBER, roughness: 0.9 });
+  const rMat = new THREE.MeshStandardMaterial({ color: GOLD, metalness: 0.9, roughness: 0.1 });
+  [[1.1, 0.38, 1.5], [-1.1, 0.38, 1.5], [1.1, 0.38, -1.55], [-1.1, 0.38, -1.55]].forEach(([x, y, z]) => {
+    const w = new THREE.Mesh(wGeo, wMat);
+    w.rotation.z = Math.PI / 2; w.position.set(x, y, z); w.castShadow = true; g.add(w);
+    const r = new THREE.Mesh(rimGeo, rMat);
+    r.rotation.z = Math.PI / 2; r.position.set(x, y, z); g.add(r);
+  });
+
+  // Headlights
+  const hlM = new THREE.MeshStandardMaterial({ color: WHITE, emissive: WHITE, emissiveIntensity: 2.5 });
+  const tlM = new THREE.MeshStandardMaterial({ color: RED, emissive: RED, emissiveIntensity: 2 });
+  [[0.6, 0.44, 2.16], [-0.6, 0.44, 2.16]].forEach(([x, y, z]) => {
+    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.2, 0.07), hlM);
+    hl.position.set(x, y, z); g.add(hl);
+    const sl = new THREE.SpotLight(0xffffcc, 3, 24, Math.PI / 7, 0.5);
+    sl.position.set(x, y, z + 0.1);
+    sl.target.position.set(x * 0.3, -2, 18);
+    scene.add(sl.target); g.add(sl);
+  });
+  [[0.6, 0.44, -2.16], [-0.6, 0.44, -2.16]].forEach(([x, y, z]) => {
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.19, 0.07), tlM);
+    tl.position.set(x, y, z); g.add(tl);
+  });
+
+  // Underside
+  const under = M(new THREE.BoxGeometry(1.8, 0.12, 4.2), DARK, 0.6, 0.6);
+  under.position.y = 0.08; g.add(under);
+
+  return g;
+}
+
+const car = buildCar();
+car.position.set(0, 0, 5);
+scene.add(car);
+
+// ═══════════════════════════════════════════
+// ROADS
+// ═══════════════════════════════════════════
+function makeRoad(ax, az, bx, bz) {
+  const midX = (ax + bx) / 2, midZ = (az + bz) / 2;
+  const dx = bx - ax, dz = bz - az;
+  const len = Math.sqrt(dx * dx + dz * dz);
+  const target = new THREE.Vector3(bx, 0.01, bz);
+
+  [[3.6, 0x0d0d18, 0, 0.01], [0.2, 0xc9a84c, 0.35, 0.015]].forEach(([w, col, ei, y]) => {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(w, 0.01, len),
+      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: ei })
+    );
+    mesh.position.set(midX, y, midZ);
+    mesh.lookAt(target.clone().setY(y)); // keep horizontal
+    scene.add(mesh);
+  });
+}
+
+// ═══════════════════════════════════════════
+// PROJECT STATIONS
+// ═══════════════════════════════════════════
+const PROJECTS = [
+  { title: 'Ambient Weather',  sub: 'SaaS Dashboard — UI/UX Design',      cat: 'UI / PRODUCT',  col: 0x4488ff, x:  28, z: -22, img: '1bJ1BQ8Mi77blOCNl9-E7fV7EIlzEciZ8' },
+  { title: 'Artizan Coffee',   sub: 'Complete Brand Identity System',      cat: 'BRANDING',      col: 0xff8844, x: -28, z: -22, img: '1DuN2iHb-hYKuZVcw0Rxsfw_7a3zBw5aq' },
+  { title: 'Jaquar Lighting',  sub: 'Motion Graphics Promo Film',          cat: 'MOTION',        col: 0x44ffaa, x:  28, z:  22, img: '11T7wFMKN10CfI_ntcsvR4xVrYYXRvCOT' },
+  { title: 'Abstract 3D',      sub: 'Three-Dimensional Compositions',      cat: '3D DESIGN',     col: 0xaa44ff, x: -28, z:  22, img: '15Dn_xLpT4TJ4cv-Yz1n9nGEgSQ1v1bXP' },
+  { title: 'Jaquar Campaign',  sub: 'Social Media & Illustration Design',  cat: 'ILLUSTRATION',  col: 0xffcc44, x:   0, z: -44, img: '1af4FBNG3ODme66XEQwTQJQh5FmmRG8_2' },
+];
+
+function makeBoardTex(p) {
+  const cv = document.createElement('canvas');
+  cv.width = 512; cv.height = 320;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#080812'; c.fillRect(0, 0, 512, 320);
+  c.strokeStyle = '#c9a84c'; c.lineWidth = 3; c.strokeRect(4, 4, 504, 312);
+  // Category badge
+  c.fillStyle = '#c9a84c';
+  c.fillRect(18, 18, 162, 30);
+  c.fillStyle = '#050510'; c.font = 'bold 13px Arial';
+  c.fillText(p.cat, 26, 39);
+  // Title
+  c.fillStyle = '#f5f0e8'; c.font = 'bold 38px Georgia, serif';
+  c.fillText(p.title, 20, 102);
+  // Sub
+  c.fillStyle = '#888'; c.font = '17px Arial';
+  c.fillText(p.sub, 20, 140);
+  // Prompt
+  c.fillStyle = 'rgba(201,168,76,0.45)'; c.font = '13px Arial';
+  c.fillText('▶  Drive closer to explore', 20, 295);
+  return new THREE.CanvasTexture(cv);
+}
+
+const stationMeshes = PROJECTS.map(p => {
+  const g = new THREE.Group();
+  const emM = (c, i) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i });
+
+  // Platform
+  const plat = new THREE.Mesh(
+    new THREE.CylinderGeometry(5, 5.8, 0.5, 32),
+    new THREE.MeshStandardMaterial({ color: 0x1a1a24, metalness: 0.8, roughness: 0.2 })
+  );
+  plat.receiveShadow = true; plat.castShadow = true; g.add(plat);
+
+  // Outer glow ring (slow rotation)
+  const rOuter = new THREE.Mesh(new THREE.TorusGeometry(5.4, 0.12, 8, 72), emM(p.col, 1.5));
+  rOuter.rotation.x = Math.PI / 2; rOuter.position.y = 0.28; g.add(rOuter);
+
+  // Inner ring (fast counter-rotation)
+  const rInner = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.07, 8, 48), emM(p.col, 1));
+  rInner.rotation.x = Math.PI / 2; rInner.position.y = 0.3; g.add(rInner);
+
+  // Pillar
+  const pillar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.2, 0.2, 8.8, 10),
+    new THREE.MeshStandardMaterial({ color: 0x1a1a24, metalness: 0.9 })
+  );
+  pillar.position.y = 4.65; g.add(pillar);
+
+  // Billboard
+  const board = new THREE.Mesh(
+    new THREE.BoxGeometry(5.8, 3.6, 0.12),
+    new THREE.MeshStandardMaterial({ map: makeBoardTex(p), roughness: 0.4 })
+  );
+  board.position.y = 10.3; g.add(board);
+
+  // Billboard glow edges (top/bottom)
+  [10.3 + 1.85, 10.3 - 1.85].forEach(y => {
+    const edge = new THREE.Mesh(
+      new THREE.BoxGeometry(5.92, 0.1, 0.14),
+      emM(p.col, 0.5)
+    );
+    edge.position.y = y; g.add(edge);
+  });
+
+  // Ambient light
+  const ptl = new THREE.PointLight(p.col, 2, 22);
+  ptl.position.y = 2; g.add(ptl);
+
+  g.position.set(p.x, 0, p.z);
+  g.userData = { ...p, rOuter, rInner, ptl };
+  scene.add(g);
+  makeRoad(0, 5, p.x, p.z);
+  return g;
+});
+
+// ═══════════════════════════════════════════
+// CAR PHYSICS
+// ═══════════════════════════════════════════
+let speed = 0, angle = 0;
+const pos = new THREE.Vector3(0, 0, 5);
+const keys = {};
+const mkeys = {};
+const MAX = 0.28, ACC = 0.009, FRI = 0.95, TURN = 0.036;
+const BOUND = 75;
+
+document.addEventListener('keydown', e => { keys[e.code] = true; if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.key)) e.preventDefault(); });
+document.addEventListener('keyup',   e => { keys[e.code] = false; });
+
+// Mobile buttons
+['up','down','left','right'].forEach(dir => {
+  const el = document.getElementById('kb-' + dir);
+  if (!el) return;
+  ['touchstart','mousedown'].forEach(ev => el.addEventListener(ev, e => { mkeys[dir] = true; e.preventDefault(); }, { passive: false }));
+  ['touchend','mouseup','touchcancel'].forEach(ev => el.addEventListener(ev, () => mkeys[dir] = false));
+});
+
+// ═══════════════════════════════════════════
+// CAMERA STATE
+// ═══════════════════════════════════════════
+const camPos = new THREE.Vector3(0, 6, -12);
+let prevAngle = 0;
+
+// ═══════════════════════════════════════════
+// HUD STATE
+// ═══════════════════════════════════════════
+const hud = document.getElementById('project-hud');
+const hudCat = document.getElementById('hud-cat');
+const hudTitle = document.getElementById('hud-title');
+const hudSub = document.getElementById('hud-sub');
+const hudImg = document.getElementById('hud-img');
+const speedEl = document.getElementById('speed-val');
+let currentStation = null;
+
+// ═══════════════════════════════════════════
+// MINIMAP
+// ═══════════════════════════════════════════
+const mmCtx = document.getElementById('mmCanvas').getContext('2d');
+const MM_SIZE = 90, MM_SCALE = 0.58;
+
+function drawMinimap() {
+  mmCtx.clearRect(0, 0, MM_SIZE, MM_SIZE);
+  mmCtx.fillStyle = 'rgba(4,4,8,0.8)';
+  mmCtx.fillRect(0, 0, MM_SIZE, MM_SIZE);
+
+  // Project dots
+  PROJECTS.forEach((p, i) => {
+    const mx = MM_SIZE / 2 + p.x * MM_SCALE;
+    const mz = MM_SIZE / 2 + p.z * MM_SCALE;
+    const col = new THREE.Color(p.col);
+    mmCtx.beginPath();
+    mmCtx.arc(mx, mz, 4, 0, Math.PI * 2);
+    mmCtx.fillStyle = `rgb(${Math.round(col.r*255)},${Math.round(col.g*255)},${Math.round(col.b*255)})`;
+    mmCtx.fill();
+  });
+
+  // Car dot
+  const cx = MM_SIZE / 2 + pos.x * MM_SCALE;
+  const cz = MM_SIZE / 2 + pos.z * MM_SCALE;
+  mmCtx.save();
+  mmCtx.translate(cx, cz);
+  mmCtx.rotate(angle);
+  mmCtx.fillStyle = '#c9a84c';
+  mmCtx.fillRect(-3, -5, 6, 10);
+  mmCtx.restore();
+
+  // Border
+  mmCtx.strokeStyle = 'rgba(201,168,76,0.3)';
+  mmCtx.lineWidth = 1;
+  mmCtx.strokeRect(0, 0, MM_SIZE, MM_SIZE);
+}
+
+// ═══════════════════════════════════════════
+// START BUTTON
+// ═══════════════════════════════════════════
+document.getElementById('startBtn').addEventListener('click', () => {
+  const ts = document.getElementById('title-screen');
+  ts.classList.add('fade-out');
+  setTimeout(() => ts.remove(), 1100);
+});
+
+// ═══════════════════════════════════════════
+// ANIMATION LOOP
+// ═══════════════════════════════════════════
+let t = 0;
+
+function loop() {
+  requestAnimationFrame(loop);
+  t += 0.016;
+
+  const fwd = keys['ArrowUp']    || keys['KeyW'] || mkeys['up'];
+  const bwd = keys['ArrowDown']  || keys['KeyS'] || mkeys['down'];
+  const lft = keys['ArrowLeft']  || keys['KeyA'] || mkeys['left'];
+  const rgt = keys['ArrowRight'] || keys['KeyD'] || mkeys['right'];
+
+  // ── Speed ──
+  if (fwd) speed = Math.min(speed + ACC, MAX);
+  else if (bwd) speed = Math.max(speed - ACC * 0.75, -MAX * 0.45);
+  else speed *= FRI;
+
+  // ── Steer (only when moving) ──
+  if (Math.abs(speed) > 0.003) {
+    const dir = speed > 0 ? 1 : -1;
+    const turnFactor = Math.min(Math.abs(speed) / MAX, 1) * TURN;
+    if (lft) angle += turnFactor * dir;
+    if (rgt) angle -= turnFactor * dir;
+  }
+
+  // ── Move ──
+  pos.x += Math.sin(angle) * speed;
+  pos.z += Math.cos(angle) * speed;
+  pos.x = Math.max(-BOUND, Math.min(BOUND, pos.x));
+  pos.z = Math.max(-BOUND, Math.min(BOUND, pos.z));
+
+  // ── Apply to car mesh ──
+  car.position.copy(pos);
+  car.rotation.y = angle;
+  // Subtle body roll when turning
+  const targetRoll = (lft ? 0.05 : rgt ? -0.05 : 0) * (Math.abs(speed) / MAX);
+  car.rotation.z += (targetRoll - car.rotation.z) * 0.08;
+
+  // ── Camera follow ──
+  const camDist = 11 + Math.abs(speed) * 12;
+  const camHeight = 5 + Math.abs(speed) * 4;
+  const idealCam = new THREE.Vector3(
+    pos.x - Math.sin(angle) * camDist,
+    pos.y + camHeight,
+    pos.z - Math.cos(angle) * camDist
+  );
+  camera.position.lerp(idealCam, 0.07);
+  const lookTarget = new THREE.Vector3(
+    pos.x + Math.sin(angle) * 4,
+    pos.y + 1.5,
+    pos.z + Math.cos(angle) * 4
+  );
+  camera.lookAt(lookTarget);
+
+  // ── Speedometer ──
+  speedEl.textContent = Math.round(Math.abs(speed) * 300);
+
+  // ── Station animations ──
+  stationMeshes.forEach((s, i) => {
+    s.userData.rOuter.rotation.z = t * 0.7  + i * 1.2;
+    s.userData.rInner.rotation.z = -t * 1.4 + i * 0.8;
+    s.userData.ptl.intensity = 1.5 + Math.sin(t * 2.5 + i) * 0.8;
+  });
+
+  // ── Spawn ring pulse ──
+  spawnRing.material.emissiveIntensity = 0.5 + Math.sin(t * 3) * 0.4;
+
+  // ── Proximity check ──
+  let nearSt = null, nearDist = 13;
+  stationMeshes.forEach(s => {
+    const d = pos.distanceTo(s.position);
+    if (d < nearDist) { nearDist = d; nearSt = s; }
+  });
+
+  if (nearSt !== currentStation) {
+    currentStation = nearSt;
+    if (currentStation) {
+      const d = currentStation.userData;
+      hudCat.textContent  = d.cat;
+      hudTitle.textContent = d.title;
+      hudSub.textContent   = d.sub;
+      hudImg.src = `https://drive.google.com/thumbnail?id=${d.img}&sz=w500`;
+      hud.classList.add('show');
+    } else {
+      hud.classList.remove('show');
+    }
+  }
+
+  // ── Minimap ──
+  drawMinimap();
+
+  renderer.render(scene, camera);
+}
+
+loop();
+</script>
+</body>
+</html>
