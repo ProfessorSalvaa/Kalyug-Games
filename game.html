@@ -11,7 +11,6 @@
     body { overflow:hidden; background:#020209; font-family:'Montserrat',sans-serif; }
     canvas { display:block; }
 
-    /* ── Title Screen ── */
     #title-screen {
       position:fixed; inset:0; z-index:200;
       background:radial-gradient(ellipse at 50% 55%, #0b0b20 0%, #020209 65%);
@@ -19,23 +18,11 @@
       transition:opacity 0.9s ease;
     }
     #title-screen.fade { opacity:0; pointer-events:none; }
-    .ts-eyebrow {
-      font-family:'Orbitron',monospace; font-size:.55rem; letter-spacing:.5em;
-      color:#c9a84c; text-transform:uppercase; opacity:.8;
-    }
-    .ts-logo {
-      font-family:'Orbitron',monospace; font-size:clamp(2.8rem,8vw,5.5rem);
-      font-weight:900; color:#fff; letter-spacing:.04em; line-height:1;
-    }
+    .ts-eyebrow { font-family:'Orbitron',monospace; font-size:.55rem; letter-spacing:.5em; color:#c9a84c; text-transform:uppercase; opacity:.8; }
+    .ts-logo { font-family:'Orbitron',monospace; font-size:clamp(2.8rem,8vw,5.5rem); font-weight:900; color:#fff; letter-spacing:.04em; line-height:1; }
     .ts-logo em { color:#c9a84c; font-style:normal; }
-    .ts-rule {
-      width:90px; height:2px;
-      background:linear-gradient(90deg,transparent,#c9a84c 40%,#e2c97e,#c9a84c 60%,transparent);
-    }
-    .ts-desc {
-      font-size:.78rem; color:rgba(255,255,255,.38); text-align:center;
-      line-height:2; max-width:360px; letter-spacing:.02em;
-    }
+    .ts-rule { width:90px; height:2px; background:linear-gradient(90deg,transparent,#c9a84c 40%,#e2c97e,#c9a84c 60%,transparent); }
+    .ts-desc { font-size:.78rem; color:rgba(255,255,255,.38); text-align:center; line-height:2; max-width:360px; }
     .ts-keys { color:#c9a84c; font-weight:600; }
     .ts-btn {
       margin-top:8px; padding:15px 56px; border:none; cursor:pointer;
@@ -45,19 +32,14 @@
       box-shadow:0 0 30px rgba(201,168,76,.45); transition:transform .2s,box-shadow .2s;
     }
     .ts-btn:hover { transform:translateY(-4px); box-shadow:0 0 55px rgba(201,168,76,.75); }
-    .ts-note { font-size:.6rem; color:rgba(255,255,255,.2); letter-spacing:.1em; }
 
-    /* ── HUD ── */
     #back-link {
       position:fixed; top:20px; left:20px; z-index:100;
       font-family:'Orbitron',monospace; font-size:.52rem; letter-spacing:.22em;
       color:#c9a84c; text-decoration:none; text-transform:uppercase;
       padding:10px 20px; border:1px solid rgba(201,168,76,.28);
       background:rgba(2,2,9,.82); backdrop-filter:blur(14px);
-      transition:background .25s, border-color .25s;
     }
-    #back-link:hover { background:rgba(201,168,76,.1); border-color:rgba(201,168,76,.55); }
-
     #ctrl-hint {
       position:fixed; top:20px; right:20px; z-index:100;
       padding:14px 18px; border:1px solid rgba(255,255,255,.08);
@@ -65,7 +47,6 @@
       font-size:.62rem; color:rgba(255,255,255,.35); line-height:1.9;
     }
     #ctrl-hint span { color:#c9a84c; font-weight:600; }
-
     #speedo {
       position:fixed; bottom:28px; right:28px; z-index:100;
       width:92px; height:92px; border-radius:50%;
@@ -76,18 +57,14 @@
     }
     #spd-val { font-family:'Orbitron',monospace; font-size:1.45rem; font-weight:700; color:#c9a84c; line-height:1; }
     #spd-lbl { font-size:.44rem; letter-spacing:.22em; color:rgba(255,255,255,.28); margin-top:3px; text-transform:uppercase; }
-
     #minimap {
       position:fixed; bottom:28px; right:134px; z-index:100;
       width:104px; height:104px;
       border:1px solid rgba(201,168,76,.22);
       background:rgba(2,2,9,.88); backdrop-filter:blur(10px); overflow:hidden;
     }
-
-    /* ── Mobile Pad ── */
     #mpad {
-      position:fixed; bottom:24px; left:24px; z-index:100;
-      display:none;
+      position:fixed; bottom:24px; left:24px; z-index:100; display:none;
       grid-template-columns:repeat(3,58px); grid-template-rows:repeat(2,58px); gap:5px;
     }
     @media(max-width:768px){ #mpad{display:grid;} #ctrl-hint{display:none;} }
@@ -103,34 +80,26 @@
 </head>
 <body>
 
-<!-- TITLE SCREEN -->
 <div id="title-screen">
   <div class="ts-eyebrow">Creative Experience &middot; Three.js</div>
   <div class="ts-logo">Atul's <em>World</em></div>
   <div class="ts-rule"></div>
   <div class="ts-desc">
     A neon city born from creativity.<br>
-    <span class="ts-keys">W A S D</span> &nbsp;&middot;&nbsp; <span class="ts-keys">Arrow Keys</span> to drive.<br>
-    Explore the streets at your own pace.
+    <span class="ts-keys">W A S D</span> &nbsp;&middot;&nbsp; <span class="ts-keys">Arrow Keys</span> to drive.
   </div>
   <button class="ts-btn" id="startBtn">Start Engine</button>
-  <div class="ts-note">Pure driving &mdash; no destinations, just freedom</div>
 </div>
 
-<!-- HUD -->
 <a href="index.html" id="back-link">&larr; Portfolio</a>
 <div id="ctrl-hint">
   <div><span>W / &uarr;</span> &nbsp;Accelerate</div>
   <div><span>S / &darr;</span> &nbsp;Brake &middot; Reverse</div>
   <div><span>A D / &larr; &rarr;</span> &nbsp;Steer</div>
 </div>
-<div id="speedo">
-  <div id="spd-val">0</div>
-  <div id="spd-lbl">km/h</div>
-</div>
+<div id="speedo"><div id="spd-val">0</div><div id="spd-lbl">km/h</div></div>
 <div id="minimap"><canvas id="mmCv" width="104" height="104"></canvas></div>
 
-<!-- MOBILE CONTROLS -->
 <div id="mpad">
   <div class="mkey ghost"></div>
   <div class="mkey" id="mk-up">&#8593;</div>
@@ -144,17 +113,17 @@
 <script>
 'use strict';
 
-// ══════════════════════════════════════════════════════
-// RENDERER
-// ══════════════════════════════════════════════════════
-const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+// ═══════════════════════════════════════════
+// RENDERER  — performance-first settings
+// ═══════════════════════════════════════════
+const renderer = new THREE.WebGLRenderer({ antialias: false });   // antialias OFF = big win
 renderer.setSize(innerWidth, innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(1);                                        // always 1 — no DPI scaling
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type    = THREE.PCFSoftShadowMap;
-renderer.toneMapping       = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.85;
-renderer.outputEncoding    = THREE.sRGBEncoding;
+renderer.shadowMap.type = THREE.BasicShadowMap;                   // cheapest shadow type
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
+renderer.outputEncoding = THREE.sRGBEncoding;
 document.body.appendChild(renderer.domElement);
 
 window.addEventListener('resize', () => {
@@ -163,33 +132,42 @@ window.addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight);
 });
 
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════
 // SCENE & CAMERA
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x020209);
-scene.fog = new THREE.FogExp2(0x020209, 0.0085);
+scene.fog = new THREE.Fog(0x020209, 55, 150);    // tighter fog = fewer fragments rendered
 
-const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 400);
+const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.5, 200);
 camera.position.set(0, 8, 15);
 
-// ══════════════════════════════════════════════════════
-// GEOMETRY & MATERIAL HELPERS
-// ══════════════════════════════════════════════════════
-const _box = (w,h,d)      => new THREE.BoxGeometry(w,h,d);
-const _cyl = (rt,rb,h,s)  => new THREE.CylinderGeometry(rt,rb,h,s||8);
-const _sph = (r,ws,hs)    => new THREE.SphereGeometry(r,ws||12,hs||8);
-const _cone= (r,h,s)      => new THREE.ConeGeometry(r,h,s||8);
+// ═══════════════════════════════════════════
+// SHARED GEOMETRY / MATERIAL HELPERS
+// ═══════════════════════════════════════════
+const _box  = (w,h,d)     => new THREE.BoxGeometry(w,h,d);
+const _cyl  = (rt,rb,h,s) => new THREE.CylinderGeometry(rt,rb,h,s||6);
+const _sph  = (r,w,h)     => new THREE.SphereGeometry(r,w||8,h||6);
+const _cone = (r,h,s)     => new THREE.ConeGeometry(r,h,s||6);
 
-function stdMat(cfg) {
+// Lambert = no specular/roughness math — ~3–4x cheaper than Standard
+function lam(col, emi, emiI) {
+  return new THREE.MeshLambertMaterial({
+    color: col,
+    emissive: emi ?? 0x000000,
+    emissiveIntensity: emiI ?? 0,
+  });
+}
+// Standard only where we need metalness (player car)
+function std(cfg) {
   return new THREE.MeshStandardMaterial({
-    color:             cfg.color ?? 0xffffff,
-    metalness:         cfg.met   ?? 0.2,
-    roughness:         cfg.rou   ?? 0.8,
-    emissive:          cfg.emi   ?? 0x000000,
-    emissiveIntensity: cfg.emiI  ?? 0,
-    transparent:       cfg.alpha != null,
-    opacity:           cfg.alpha ?? 1,
+    color: cfg.color ?? 0xffffff,
+    metalness: cfg.met ?? 0.2,
+    roughness: cfg.rou ?? 0.8,
+    emissive: cfg.emi ?? 0x000000,
+    emissiveIntensity: cfg.emiI ?? 0,
+    transparent: cfg.alpha != null,
+    opacity: cfg.alpha ?? 1,
   });
 }
 
@@ -198,621 +176,463 @@ function addMesh(geo, mat, x, y, z, ry, parent) {
   m.position.set(x ?? 0, y ?? 0, z ?? 0);
   if (ry !== undefined) m.rotation.y = ry;
   m.castShadow = true; m.receiveShadow = true;
-  (parent ?? scene).add(m);
-  return m;
+  (parent ?? scene).add(m); return m;
 }
 
-// ══════════════════════════════════════════════════════
-// LIGHTING
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════
+// LIGHTS  — absolute minimum needed
+// Just 1 shadow-casting directional + 1 ambient + 1 hemisphere.
+// Everything else = emissive on materials (FREE).
+// ═══════════════════════════════════════════
+scene.add(new THREE.AmbientLight(0x101020, 1.0));
+scene.add(new THREE.HemisphereLight(0x1a1a3a, 0x060606, 0.5));
 
-// Deep ambient
-scene.add(new THREE.AmbientLight(0x080818, 0.6));
-
-// Moon — cold blue directional with shadows
-const moon = new THREE.DirectionalLight(0x7788dd, 1.0);
-moon.position.set(-50, 90, -40);
+const moon = new THREE.DirectionalLight(0x8899cc, 1.2);
+moon.position.set(-30, 60, -25);
 moon.castShadow = true;
-moon.shadow.mapSize.set(2048, 2048);
+moon.shadow.mapSize.set(1024, 1024);   // 1024 instead of 2048 — 4x cheaper
 const sc = moon.shadow.camera;
-sc.near=1; sc.far=300; sc.left=sc.bottom=-100; sc.right=sc.top=100;
-moon.shadow.bias = -0.0005;
+sc.near=1; sc.far=200; sc.left=sc.bottom=-90; sc.right=sc.top=90;
+moon.shadow.bias = -0.001;
 scene.add(moon);
 
-// Hemisphere — cold sky / warm asphalt
-scene.add(new THREE.HemisphereLight(0x18183a, 0x0a0808, 0.45));
-
-// Four quadrant city fill lights (colored)
-[
-  [0x0044cc, -62, 22, -62],
-  [0xcc0055,  62, 22, -62],
-  [0x00cc66, -62, 22,  62],
-  [0xcc7700,  62, 22,  62],
-].forEach(([c,x,y,z]) => {
-  const l = new THREE.PointLight(c, 2.2, 110);
+// 4 very large "city glow" fill lights — wide radius, LOW intensity — minimal per-pixel cost
+// because their radius doesn't overlap much geometry at once
+const FILLS = [[0x002266,-60,12,-60],[0x660022,60,12,-60],[0x006633,-60,12,60],[0x553300,60,12,60]];
+FILLS.forEach(([c,x,y,z]) => {
+  const l = new THREE.PointLight(c, 3.0, 90);
   l.position.set(x,y,z); scene.add(l);
 });
 
-// ══════════════════════════════════════════════════════
-// STARS
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════
+// STARS (fewer points)
+// ═══════════════════════════════════════════
 {
-  const verts = [];
-  for (let i = 0; i < 6000; i++) {
-    const a = Math.random()*Math.PI*2;
-    const r = 130 + Math.random()*100;
-    verts.push(Math.cos(a)*r, 20+Math.random()*120, Math.sin(a)*r);
+  const v = [];
+  for (let i=0;i<2500;i++){
+    const a=Math.random()*Math.PI*2, r=120+Math.random()*80;
+    v.push(Math.cos(a)*r, 15+Math.random()*100, Math.sin(a)*r);
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-  scene.add(new THREE.Points(g, new THREE.PointsMaterial({
-    color:0xffffff, size:0.28, sizeAttenuation:true, transparent:true, opacity:0.85
-  })));
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(v,3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({color:0xffffff,size:0.3,transparent:true,opacity:0.8})));
 }
 
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════
 // GROUND
-// ══════════════════════════════════════════════════════
-const gnd = new THREE.Mesh(
-  new THREE.PlaneGeometry(500,500),
-  stdMat({ color:0x040410, met:0.15, rou:0.95 })
-);
-gnd.rotation.x = -Math.PI/2; gnd.receiveShadow = true; scene.add(gnd);
+// ═══════════════════════════════════════════
+const gnd = new THREE.Mesh(new THREE.PlaneGeometry(400,400), lam(0x050510));
+gnd.rotation.x=-Math.PI/2; gnd.receiveShadow=true; scene.add(gnd);
 
-// ══════════════════════════════════════════════════════
-// ROAD NETWORK  — 3×3 grid: road centres at X,Z ∈ {-38, 0, 38}
-// Road width = 9 units (±4.5 from centre)
-// ══════════════════════════════════════════════════════
-const ROAD_OFFSET = 38;
-const ROAD_W      = 9;
-
-const roadMat = stdMat({ color:0x0e0e18, met:0.3, rou:0.92 });
-const dashMat = stdMat({ color:0xffffff, met:0,   rou:0.8, emi:0xffffff, emiI:0.25 });
-const kerbMat = stdMat({ color:0x888898, met:0.3,  rou:0.7 });
+// ═══════════════════════════════════════════
+// ROAD NETWORK  — 3x3 grid at +-38
+// ═══════════════════════════════════════════
+const RO = 38, RW = 9;
+const roadMat = lam(0x0e0e18);
+const dashMat = new THREE.MeshLambertMaterial({color:0xffffff, emissive:0xffffff, emissiveIntensity:0.5});
+const kerbMat = lam(0x888898);
 
 function buildRoad(x1,z1,x2,z2) {
   const cx=(x1+x2)/2, cz=(z1+z2)/2;
   const dx=x2-x1, dz=z2-z1;
-  const len=Math.sqrt(dx*dx+dz*dz);
-  const ry =Math.atan2(dx,dz);
-
-  const road = new THREE.Mesh(_box(ROAD_W, 0.08, len+ROAD_W), roadMat);
-  road.position.set(cx,0.04,cz); road.rotation.y=ry; road.receiveShadow=true;
-  scene.add(road);
-
-  // Centre dashes
-  const n = Math.floor(len/7);
+  const len=Math.sqrt(dx*dx+dz*dz), ry=Math.atan2(dx,dz);
+  const road=new THREE.Mesh(_box(RW,0.07,len+RW),roadMat);
+  road.position.set(cx,0.035,cz); road.rotation.y=ry; road.receiveShadow=true; scene.add(road);
+  // dashes (fewer)
+  const n=Math.floor(len/10);
   for(let i=0;i<n;i++){
-    const tf = ((i/n)-0.5+0.5/n)*len;
-    const d = new THREE.Mesh(_box(0.22,0.09,2.4), dashMat);
-    d.position.set(cx+Math.sin(ry)*tf, 0.046, cz+Math.cos(ry)*tf);
-    d.rotation.y=ry; scene.add(d);
+    const tf=((i/n)-0.5+0.5/n)*len;
+    const d=new THREE.Mesh(_box(0.22,0.08,2.5),dashMat);
+    d.position.set(cx+Math.sin(ry)*tf,0.04,cz+Math.cos(ry)*tf); d.rotation.y=ry; scene.add(d);
   }
-
-  // Kerb strips
-  [-ROAD_W/2-0.15, ROAD_W/2+0.15].forEach(off => {
-    const k = new THREE.Mesh(_box(0.25,0.12,len+ROAD_W), kerbMat);
-    k.position.set(cx+Math.cos(ry)*off, 0.06, cz-Math.sin(ry)*off);
-    k.rotation.y=ry; scene.add(k);
+  // kerbs
+  [-RW/2-0.15,RW/2+0.15].forEach(off=>{
+    const k=new THREE.Mesh(_box(0.25,0.1,len+RW),kerbMat);
+    k.position.set(cx+Math.cos(ry)*off,0.05,cz-Math.sin(ry)*off); k.rotation.y=ry; scene.add(k);
   });
 }
+[-RO,0,RO].forEach(r=>{ buildRoad(-100,r,100,r); buildRoad(r,-100,r,100); });
 
-[-ROAD_OFFSET, 0, ROAD_OFFSET].forEach(r => {
-  buildRoad(-100, r, 100, r);  // E-W
-  buildRoad(r, -100, r, 100);  // N-S
-});
-
-// ══════════════════════════════════════════════════════
-// BUILDINGS  (neon city blocks)
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════
+// BUILDINGS — emissive only, NO per-building PointLight
+// ═══════════════════════════════════════════
 const BLDGS = [
-  // Centre-NW block
-  {x:-19,z:-19,w:9, h:40,d:9, body:0x0c1828,neon:0x0055ff,ni:0.55},
-  {x:-28,z:-14,w:7, h:24,d:7, body:0x1a0d28,neon:0xaa00ff,ni:0.40},
-  {x:-13,z:-28,w:6, h:30,d:7, body:0x0d1e18,neon:0x00ffcc,ni:0.45},
-  {x:-26,z:-26,w:5, h:16,d:5, body:0x181808,neon:0xffdd00,ni:0.35},
-  // Centre-NE block
-  {x:19, z:-19,w:9, h:48,d:9, body:0x0c1420,neon:0x0099ff,ni:0.60},
-  {x:28, z:-14,w:7, h:28,d:7, body:0x200d12,neon:0xff0066,ni:0.45},
-  {x:13, z:-28,w:6, h:20,d:7, body:0x0d1e10,neon:0x00ff88,ni:0.40},
-  {x:26, z:-26,w:5, h:36,d:5, body:0x10101e,neon:0x9999ff,ni:0.50},
-  // Centre-SW block
-  {x:-19,z:19, w:9, h:28,d:9, body:0x181208,neon:0xff8800,ni:0.45},
-  {x:-28,z:14, w:7, h:38,d:7, body:0x0c0c1e,neon:0x4455ff,ni:0.50},
-  {x:-13,z:28, w:6, h:22,d:7, body:0x0c180c,neon:0x55ff55,ni:0.40},
-  {x:-26,z:26, w:5, h:18,d:5, body:0x180c0c,neon:0xff4455,ni:0.40},
-  // Centre-SE block
-  {x:19, z:19, w:9, h:34,d:9, body:0x081408,neon:0x00ff66,ni:0.45},
-  {x:28, z:14, w:7, h:22,d:7, body:0x140808,neon:0xff3388,ni:0.45},
-  {x:13, z:28, w:6, h:45,d:7, body:0x080816,neon:0x8800ff,ni:0.55},
-  {x:26, z:26, w:5, h:26,d:5, body:0x0c140c,neon:0x88ff00,ni:0.40},
-  // Outer towers
-  {x:-58,z:-58,w:18,h:68,d:16,body:0x08081a,neon:0x0044ff,ni:0.65},
-  {x:-68,z:-55,w:10,h:42,d:10,body:0x0a080c,neon:0xcc00ff,ni:0.50},
-  {x:-55,z:-68,w:10,h:50,d:10,body:0x080c08,neon:0x00ffcc,ni:0.50},
-  {x:58, z:-58,w:18,h:62,d:16,body:0x08100c,neon:0xff6600,ni:0.65},
-  {x:68, z:-55,w:10,h:36,d:10,body:0x0c0808,neon:0xff0044,ni:0.50},
-  {x:55, z:-68,w:10,h:52,d:10,body:0x080c08,neon:0x44ff88,ni:0.50},
-  {x:-58,z:58, w:18,h:55,d:16,body:0x0c0a08,neon:0xffaa00,ni:0.60},
-  {x:-68,z:55, w:10,h:40,d:10,body:0x080808,neon:0xffff44,ni:0.45},
-  {x:-55,z:68, w:10,h:44,d:10,body:0x080a0c,neon:0x0099ff,ni:0.50},
-  {x:58, z:58, w:18,h:72,d:16,body:0x080a08,neon:0x00ff55,ni:0.65},
-  {x:68, z:55, w:10,h:46,d:10,body:0x0c0808,neon:0xff0088,ni:0.50},
-  {x:55, z:68, w:10,h:58,d:10,body:0x08080e,neon:0x8844ff,ni:0.55},
-  // Landmark spires
-  {x:0,  z:-75,w:14,h:80,d:14,body:0x080810,neon:0x00bbff,ni:0.70},
-  {x:0,  z:75, w:14,h:65,d:14,body:0x100808,neon:0xff5500,ni:0.65},
-  {x:-75,z:0,  w:14,h:58,d:14,body:0x080e08,neon:0x55ff00,ni:0.60},
-  {x:75, z:0,  w:14,h:70,d:14,body:0x0e0808,neon:0xff0077,ni:0.65},
+  {x:-19,z:-19,w:9,h:40,d:9,  body:0x0c1828,neon:0x0055ff,ni:0.70},
+  {x:-28,z:-14,w:7,h:24,d:7,  body:0x1a0d28,neon:0xaa00ff,ni:0.55},
+  {x:-13,z:-28,w:6,h:30,d:7,  body:0x0d1e18,neon:0x00ffcc,ni:0.60},
+  {x:-26,z:-26,w:5,h:16,d:5,  body:0x181808,neon:0xffdd00,ni:0.50},
+  {x:19, z:-19,w:9,h:48,d:9,  body:0x0c1420,neon:0x0099ff,ni:0.75},
+  {x:28, z:-14,w:7,h:28,d:7,  body:0x200d12,neon:0xff0066,ni:0.60},
+  {x:13, z:-28,w:6,h:20,d:7,  body:0x0d1e10,neon:0x00ff88,ni:0.55},
+  {x:26, z:-26,w:5,h:36,d:5,  body:0x10101e,neon:0x9999ff,ni:0.65},
+  {x:-19,z:19, w:9,h:28,d:9,  body:0x181208,neon:0xff8800,ni:0.60},
+  {x:-28,z:14, w:7,h:38,d:7,  body:0x0c0c1e,neon:0x4455ff,ni:0.65},
+  {x:-13,z:28, w:6,h:22,d:7,  body:0x0c180c,neon:0x55ff55,ni:0.55},
+  {x:-26,z:26, w:5,h:18,d:5,  body:0x180c0c,neon:0xff4455,ni:0.55},
+  {x:19, z:19, w:9,h:34,d:9,  body:0x081408,neon:0x00ff66,ni:0.60},
+  {x:28, z:14, w:7,h:22,d:7,  body:0x140808,neon:0xff3388,ni:0.60},
+  {x:13, z:28, w:6,h:45,d:7,  body:0x080816,neon:0x8800ff,ni:0.70},
+  {x:26, z:26, w:5,h:26,d:5,  body:0x0c140c,neon:0x88ff00,ni:0.55},
+  {x:-58,z:-58,w:18,h:68,d:16,body:0x08081a,neon:0x0044ff,ni:0.80},
+  {x:-68,z:-55,w:10,h:42,d:10,body:0x0a080c,neon:0xcc00ff,ni:0.65},
+  {x:-55,z:-68,w:10,h:50,d:10,body:0x080c08,neon:0x00ffcc,ni:0.65},
+  {x:58, z:-58,w:18,h:62,d:16,body:0x08100c,neon:0xff6600,ni:0.80},
+  {x:68, z:-55,w:10,h:36,d:10,body:0x0c0808,neon:0xff0044,ni:0.65},
+  {x:55, z:-68,w:10,h:52,d:10,body:0x080c08,neon:0x44ff88,ni:0.65},
+  {x:-58,z:58, w:18,h:55,d:16,body:0x0c0a08,neon:0xffaa00,ni:0.75},
+  {x:-68,z:55, w:10,h:40,d:10,body:0x080808,neon:0xffff44,ni:0.60},
+  {x:-55,z:68, w:10,h:44,d:10,body:0x080a0c,neon:0x0099ff,ni:0.65},
+  {x:58, z:58, w:18,h:72,d:16,body:0x080a08,neon:0x00ff55,ni:0.80},
+  {x:68, z:55, w:10,h:46,d:10,body:0x0c0808,neon:0xff0088,ni:0.65},
+  {x:55, z:68, w:10,h:58,d:10,body:0x08080e,neon:0x8844ff,ni:0.70},
+  {x:0,  z:-75,w:14,h:80,d:14,body:0x080810,neon:0x00bbff,ni:0.85},
+  {x:0,  z:75, w:14,h:65,d:14,body:0x100808,neon:0xff5500,ni:0.80},
+  {x:-75,z:0,  w:14,h:58,d:14,body:0x080e08,neon:0x55ff00,ni:0.75},
+  {x:75, z:0,  w:14,h:70,d:14,body:0x0e0808,neon:0xff0077,ni:0.80},
 ];
 
+const neonMatCache = {};
+function getNeonMat(col, ni) {
+  const key = col+'_'+Math.round(ni*10);
+  if (!neonMatCache[key]) {
+    neonMatCache[key] = new THREE.MeshLambertMaterial({
+      color: col, emissive: col, emissiveIntensity: ni * 2.5,
+    });
+  }
+  return neonMatCache[key];
+}
+
 BLDGS.forEach(b => {
-  // Main body
-  addMesh(_box(b.w,b.h,b.d),
-    new THREE.MeshStandardMaterial({
-      color:b.body, metalness:0.72, roughness:0.38,
-      emissive:b.neon, emissiveIntensity:b.ni*0.12,
-    }),
-    b.x, b.h*0.5, b.z);
-
-  // Neon rooftop crown
-  addMesh(_box(b.w+0.25, 0.35, b.d+0.25),
-    stdMat({color:b.neon, emi:b.neon, emiI:3.0, rou:0.2}),
-    b.x, b.h+0.18, b.z);
-
-  // Window glow panels
-  const winMat = new THREE.MeshStandardMaterial({
-    color:b.neon, emissive:b.neon, emissiveIntensity:b.ni*0.65,
-    transparent:true, opacity:0.65, roughness:0.3,
+  const bodyMat = new THREE.MeshLambertMaterial({
+    color: b.body,
+    emissive: b.neon,
+    emissiveIntensity: b.ni * 0.22,
   });
-  // Front face
-  addMesh(_box(b.w*0.68, b.h*0.75, 0.06), winMat, b.x, b.h*0.5, b.z+b.d*0.5+0.05);
-  // Side face
-  const winS = winMat.clone();
-  addMesh(_box(0.06, b.h*0.75, b.d*0.68), winS, b.x+b.w*0.5+0.05, b.h*0.5, b.z);
-
-  // Rooftop point light
-  const pl = new THREE.PointLight(b.neon, b.ni*1.5, 38);
-  pl.position.set(b.x, b.h+5, b.z); scene.add(pl);
+  addMesh(_box(b.w,b.h,b.d), bodyMat, b.x, b.h*0.5, b.z);
+  addMesh(_box(b.w+0.3,0.4,b.d+0.3), getNeonMat(b.neon, b.ni), b.x, b.h+0.2, b.z);
 });
 
-// ══════════════════════════════════════════════════════
-// STREET LAMPS
-// ══════════════════════════════════════════════════════
-const lampPostMat  = stdMat({color:0x1a2a3a, met:0.85, rou:0.18});
-const lampGlobeMat = stdMat({color:0xffee99, emi:0xffd44a, emiI:4.5, rou:0.2});
+// ═══════════════════════════════════════════
+// STREET LAMPS — visual only, NO PointLight per lamp
+// ═══════════════════════════════════════════
+const lampPostMat  = lam(0x1a2a3a);
+const lampGlobeMat = new THREE.MeshLambertMaterial({color:0xffee99,emissive:0xffd44a,emissiveIntensity:6});
 
 function mkLamp(x,z) {
-  const post = new THREE.Mesh(_cyl(0.11,0.14,7,6), lampPostMat);
+  const post=new THREE.Mesh(_cyl(0.11,0.14,7,5),lampPostMat);
   post.position.set(x,3.5,z); post.castShadow=true; scene.add(post);
-  const arm = new THREE.Mesh(_box(0.09,0.09,1.5), lampPostMat);
-  arm.position.set(x, 7.05, z+0.75); scene.add(arm);
-  const globe = new THREE.Mesh(_sph(0.3,8,6), lampGlobeMat);
-  globe.position.set(x, 7.0, z+1.4); scene.add(globe);
-  const pl = new THREE.PointLight(0xffd44a, 3.0, 22);
-  pl.position.set(x, 6.8, z+1.4); scene.add(pl);
+  const arm=new THREE.Mesh(_box(0.09,0.09,1.4),lampPostMat);
+  arm.position.set(x,7.05,z+0.7); scene.add(arm);
+  const globe=new THREE.Mesh(_sph(0.28,6,5),lampGlobeMat);
+  globe.position.set(x,7.0,z+1.35); scene.add(globe);
 }
 
-const LS = 17; // lamp spacing
-for (let v = -72; v <= 72; v += LS) {
-  mkLamp(v, 5);   mkLamp(v,-5);      // Z=0 road
-  mkLamp(v, 43);  mkLamp(v, 33);     // Z=+38 road
-  mkLamp(v,-43);  mkLamp(v,-33);     // Z=-38 road
-  mkLamp( 5,v);   mkLamp(-5,v);      // X=0 road
-  mkLamp( 43,v);  mkLamp( 33,v);     // X=+38 road
-  mkLamp(-43,v);  mkLamp(-33,v);     // X=-38 road
+const LS=22;
+for(let v=-66;v<=66;v+=LS){
+  mkLamp(v, 5); mkLamp(v,-5);
+  mkLamp(v, 43); mkLamp(v,-43);
+  mkLamp( 5,v); mkLamp(-5,v);
+  mkLamp( 43,v); mkLamp(-43,v);
 }
 
-// ══════════════════════════════════════════════════════
+// 6 strategic PointLights for central area only
+const centerLampPos = [[0,6,18],[0,6,-18],[18,6,0],[-18,6,0],[0,6,42],[0,6,-42]];
+centerLampPos.forEach(([x,y,z]) => {
+  const pl=new THREE.PointLight(0xffd44a,2.5,22); pl.position.set(x,y,z); scene.add(pl);
+});
+
+// ═══════════════════════════════════════════
 // TREES
-// ══════════════════════════════════════════════════════
-const trunkMat = stdMat({color:0x2e1808, met:0.1, rou:0.95});
-const leafMatA = stdMat({color:0x091a09, emi:0x001500, emiI:0.40, rou:0.9});
-const leafMatB = stdMat({color:0x0c1f0c, emi:0x002000, emiI:0.35, rou:0.9});
+// ═══════════════════════════════════════════
+const trunkMat=lam(0x2e1808);
+const leafMat =new THREE.MeshLambertMaterial({color:0x091a09,emissive:0x001a00,emissiveIntensity:0.5});
 
-function mkTree(x,z) {
-  const trunk = new THREE.Mesh(_cyl(0.18,0.25,2.2,6), trunkMat);
-  trunk.position.set(x,1.1,z); trunk.castShadow=true; scene.add(trunk);
-  const lm = Math.random()>0.5 ? leafMatA : leafMatB;
-  [[0,3.6,0,2.6],[0,5.0,0,1.9],[0,6.1,0,1.3]].forEach(([lx,ly,lz,r]) => {
-    const c = new THREE.Mesh(_cone(r,r*1.35,7), lm);
-    c.position.set(x+lx,ly,z+lz); c.castShadow=true; scene.add(c);
+function mkTree(x,z){
+  addMesh(_cyl(0.18,0.24,2.2,5),trunkMat,x,1.1,z);
+  [[3.5,2.6],[4.8,2.0],[5.9,1.3]].forEach(([ly,r])=>{
+    addMesh(_cone(r,r*1.3,6),leafMat,x,ly,z);
   });
 }
-
 [[-7,-8],[-11,-8],[-7,-14],[-11,-14],[7,-8],[11,-8],[7,-14],[11,-14],
  [-7,8],[-11,8],[-7,14],[-11,14],[7,8],[11,8],[7,14],[11,14],
- [-7,-45],[-7,-30],[7,-45],[7,-30],[-7,45],[-7,30],[7,45],[7,30],
- [-45,-7],[-30,-7],[-45,7],[-30,7],[45,-7],[30,-7],[45,7],[30,7],
- [-7,-56],[7,-56],[-7,56],[7,56],[-56,-7],[56,-7],[-56,7],[56,7],
-].forEach(([x,z]) => mkTree(x,z));
+ [-7,-45],[7,-45],[-7,45],[7,45],[-45,-7],[-45,7],[45,-7],[45,7],
+].forEach(([x,z])=>mkTree(x,z));
 
-// ══════════════════════════════════════════════════════
-// PLAYER CAR  — Pearl-silver + gold trim, very visible
-// ══════════════════════════════════════════════════════
-function buildPlayerCar() {
-  const g = new THREE.Group();
+// ═══════════════════════════════════════════
+// PLAYER CAR
+// ═══════════════════════════════════════════
+function buildPlayerCar(){
+  const g=new THREE.Group();
+  const mBody=std({color:0xDDE8FF,met:0.95,rou:0.05,emi:0x223366,emiI:0.08});
+  const mTrim=std({color:0xc9a84c,met:0.92,rou:0.08,emi:0xc9a84c,emiI:0.2});
+  const mGlass=std({color:0x1a2a44,met:0.5,rou:0.08,alpha:0.65});
+  const mTyre=lam(0x0d0d0d);
+  const mRim=std({color:0xc9a84c,met:0.94,rou:0.06,emi:0xc9a84c,emiI:0.15});
+  const mHL=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:8});
+  const mDRL=new THREE.MeshLambertMaterial({color:0xfff0aa,emissive:0xffd44a,emissiveIntensity:6});
+  const mTL=new THREE.MeshLambertMaterial({color:0xff1a00,emissive:0xff2200,emissiveIntensity:8});
 
-  const mBody  = new THREE.MeshStandardMaterial({
-    color:0xDDE8FF, metalness:0.96, roughness:0.04,
-    emissive:0x223366, emissiveIntensity:0.07,
-  });
-  const mTrim  = new THREE.MeshStandardMaterial({
-    color:0xc9a84c, metalness:0.95, roughness:0.08,
-    emissive:0xc9a84c, emissiveIntensity:0.2,
-  });
-  const mGlass = new THREE.MeshStandardMaterial({
-    color:0x1a2a44, metalness:0.55, roughness:0.06,
-    transparent:true, opacity:0.62,
-  });
-  const mTyre  = new THREE.MeshStandardMaterial({color:0x0d0d0d, roughness:0.95});
-  const mRim   = new THREE.MeshStandardMaterial({
-    color:0xc9a84c, metalness:0.96, roughness:0.06,
-    emissive:0xc9a84c, emissiveIntensity:0.12,
-  });
-  const mHL    = new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xffffff, emissiveIntensity:5});
-  const mDRL   = new THREE.MeshStandardMaterial({color:0xfff0aa, emissive:0xffd44a, emissiveIntensity:4});
-  const mTL    = new THREE.MeshStandardMaterial({color:0xff1a00, emissive:0xff2200, emissiveIntensity:5});
+  const mk=(geo,mat,x,y,z)=>addMesh(geo,mat,x,y,z,0,g);
 
-  const mk = (geo,mat,x,y,z) => addMesh(geo,mat,x,y,z,0,g);
+  mk(_box(2.12,0.48,4.65),mBody,0,0.44,0);
+  mk(_box(1.85,0.56,2.25),mBody,0,1.0,-0.08);
+  mk(_box(1.96,0.13,1.30),mBody,0,0.78,1.35);
+  mk(_box(1.92,0.09,0.5),mTrim,0,0.73,-2.05);
+  mk(_box(1.92,0.11,0.45),mTrim,0,1.50,-2.18);
+  mk(_box(0.4,0.12,4.65),mTrim, 1.06,0.44,0);
+  mk(_box(0.4,0.12,4.65),mTrim,-1.06,0.44,0);
+  mk(_box(1.62,0.50,0.06),mGlass,0,1.0, 0.98);
+  mk(_box(1.62,0.50,0.06),mGlass,0,1.0,-1.14);
+  mk(_box(0.06,0.46,1.26),mGlass, 0.93,1.0,-0.08);
+  mk(_box(0.06,0.46,1.26),mGlass,-0.93,1.0,-0.08);
 
-  // Lower body
-  mk(_box(2.12, 0.48, 4.65), mBody, 0, 0.44, 0);
-  // Cabin
-  mk(_box(1.85, 0.56, 2.25), mBody, 0, 1.0, -0.08);
-  // Hood
-  mk(_box(1.96, 0.13, 1.30), mBody, 0, 0.78, 1.35);
-  // Rear diffuser
-  mk(_box(1.92, 0.09, 0.5),  mTrim, 0, 0.73,-2.05);
-  // Spoiler
-  mk(_box(1.92, 0.11, 0.45), mTrim, 0, 1.50,-2.18);
-  // Side sills (gold accent)
-  mk(_box(0.4, 0.12, 4.65), mTrim,  1.06, 0.44, 0);
-  mk(_box(0.4, 0.12, 4.65), mTrim, -1.06, 0.44, 0);
-
-  // Glass
-  mk(_box(1.62,0.50,0.06), mGlass, 0, 1.0,  0.98);
-  mk(_box(1.62,0.50,0.06), mGlass, 0, 1.0, -1.14);
-  mk(_box(0.06,0.46,1.26), mGlass,  0.93, 1.0,-0.08);
-  mk(_box(0.06,0.46,1.26), mGlass, -0.93, 1.0,-0.08);
-
-  // Headlights + DRL
-  [[0.62,0.47,2.2],[-0.62,0.47,2.2]].forEach(([x,y,z]) => {
-    mk(_box(0.42,0.16,0.07), mHL,  x, y,    z);
-    mk(_box(0.28,0.08,0.07), mDRL, x, y-0.16,z);
-    const sl = new THREE.SpotLight(0xfff4dd, 8, 38, Math.PI/9, 0.38, 1.5);
+  [[0.62,0.47,2.2],[-0.62,0.47,2.2]].forEach(([x,y,z])=>{
+    mk(_box(0.42,0.16,0.07),mHL,x,y,z);
+    mk(_box(0.28,0.08,0.07),mDRL,x,y-0.16,z);
+    const sl=new THREE.SpotLight(0xfff4dd,6,30,Math.PI/9,0.4,2);
     sl.position.set(x,y,z+0.1);
-    sl.target.position.set(x*0.4,-1.5,z+25);
+    sl.target.position.set(x*0.4,-1.5,z+22);
     scene.add(sl.target); sl.castShadow=false; g.add(sl);
   });
 
-  // Taillights
-  [[0.62,0.47,-2.22],[-0.62,0.47,-2.22]].forEach(([x,y,z]) =>
-    mk(_box(0.45,0.18,0.07), mTL, x,y,z)
-  );
+  [[0.62,0.47,-2.22],[-0.62,0.47,-2.22]].forEach(([x,y,z])=>mk(_box(0.45,0.18,0.07),mTL,x,y,z));
 
-  // Wheels
-  [[1.14,0.38,1.55],[-1.14,0.38,1.55],[1.14,0.38,-1.62],[-1.14,0.38,-1.62]].forEach(([wx,wy,wz]) => {
-    const t = new THREE.Mesh(_cyl(0.38,0.38,0.29,20), mTyre);
+  [[1.14,0.38,1.55],[-1.14,0.38,1.55],[1.14,0.38,-1.62],[-1.14,0.38,-1.62]].forEach(([wx,wy,wz])=>{
+    const t=new THREE.Mesh(_cyl(0.38,0.38,0.29,16),mTyre);
     t.rotation.z=Math.PI/2; t.position.set(wx,wy,wz); g.add(t);
-    const r = new THREE.Mesh(_cyl(0.23,0.23,0.31,8), mRim);
+    const r=new THREE.Mesh(_cyl(0.23,0.23,0.31,8),mRim);
     r.rotation.z=Math.PI/2; r.position.set(wx,wy,wz); g.add(r);
-    // Brake disc glow
-    const disc = new THREE.Mesh(_cyl(0.16,0.16,0.32,8),
-      stdMat({color:0xff6600,emi:0xff4400,emiI:0.8,rou:0.4}));
-    disc.rotation.z=Math.PI/2; disc.position.set(wx,wy,wz); g.add(disc);
   });
 
-  // Underglow — neon blue/purple
-  const ug = new THREE.PointLight(0x5500ff, 2.5, 7);
-  ug.position.set(0,-0.05,0); g.add(ug);
-
-  // Car aura — makes it glow and stand out in the dark city
-  const aura = new THREE.PointLight(0x6699ff, 4.0, 14);
-  aura.position.set(0,1.5,0); g.add(aura);
+  const aura=new THREE.PointLight(0x6699ff,3.0,10);
+  aura.position.set(0,1.2,0); g.add(aura);
 
   return g;
 }
 
-const playerCar = buildPlayerCar();
+const playerCar=buildPlayerCar();
 playerCar.position.set(0,0,8);
 scene.add(playerCar);
 
-// ══════════════════════════════════════════════════════
-// NPC CARS
-// ══════════════════════════════════════════════════════
-function buildNPCCar(bodyColor, accentColor) {
-  const g = new THREE.Group();
-  const mB = new THREE.MeshStandardMaterial({
-    color:bodyColor, metalness:0.82, roughness:0.22,
-    emissive:bodyColor, emissiveIntensity:0.06,
-  });
-  const mTyre  = new THREE.MeshStandardMaterial({color:0x0d0d0d, roughness:0.95});
-  const mHL    = new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xffffff, emissiveIntensity:3});
-  const mTL    = new THREE.MeshStandardMaterial({color:0xff2200, emissive:0xff2200, emissiveIntensity:3});
-  const mAccent= stdMat({color:accentColor, emi:accentColor, emiI:2.0, rou:0.2});
+// ═══════════════════════════════════════════
+// NPC CARS — Lambert materials, 1 light each
+// ═══════════════════════════════════════════
+function buildNPCCar(bodyColor, accentColor){
+  const g=new THREE.Group();
+  const mB=new THREE.MeshLambertMaterial({color:bodyColor,emissive:bodyColor,emissiveIntensity:0.08});
+  const mTyre=lam(0x0d0d0d);
+  const mHL=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:4});
+  const mTL=new THREE.MeshLambertMaterial({color:0xff2200,emissive:0xff2200,emissiveIntensity:4});
+  const mAcc=new THREE.MeshLambertMaterial({color:accentColor,emissive:accentColor,emissiveIntensity:3});
 
-  const mk = (geo,mat,x,y,z) => addMesh(geo,mat,x,y,z,0,g);
+  const mk=(geo,mat,x,y,z)=>addMesh(geo,mat,x,y,z,0,g);
+  mk(_box(1.95,0.44,4.2),mB,0,0.36,0);
+  mk(_box(1.75,0.52,2.05),mB,0,0.88,-0.1);
+  mk(_box(0.38,0.10,4.2),mAcc, 1.0,0.36,0);
+  mk(_box(0.38,0.10,4.2),mAcc,-1.0,0.36,0);
+  mk(_box(1.95,0.12,0.42),mAcc,0,1.46,-2.1);
 
-  // Body
-  mk(_box(1.95,0.44,4.2), mB, 0,0.36,0);
-  mk(_box(1.75,0.52,2.05), mB, 0,0.88,-0.1);
-  mk(_box(1.85,0.10,1.1), mB, 0,0.68,1.2);
-  // Accent side strips
-  mk(_box(0.38,0.10,4.2), mAccent,  1.0,0.36,0);
-  mk(_box(0.38,0.10,4.2), mAccent, -1.0,0.36,0);
-  // Spoiler
-  mk(_box(1.95,0.12,0.42), mAccent, 0,1.46,-2.1);
+  [[0.52,0.42,2.05],[-0.52,0.42,2.05]].forEach(([x,y,z])=>mk(_box(0.38,0.14,0.07),mHL,x,y,z));
+  [[0.52,0.42,-2.05],[-0.52,0.42,-2.05]].forEach(([x,y,z])=>mk(_box(0.38,0.14,0.07),mTL,x,y,z));
 
-  // Headlights
-  [[0.52,0.42,2.05],[-0.52,0.42,2.05]].forEach(([x,y,z]) => {
-    mk(_box(0.38,0.14,0.07), mHL, x,y,z);
-    const fl = new THREE.PointLight(0xffffff, 2.0, 14);
-    fl.position.set(x,y,z+0.15); g.add(fl);
-  });
-  // Taillights
-  [[0.52,0.42,-2.05],[-0.52,0.42,-2.05]].forEach(([x,y,z]) =>
-    mk(_box(0.38,0.14,0.07), mTL, x,y,z)
-  );
-
-  // Wheels
-  [[1.05,0.34,1.45],[-1.05,0.34,1.45],[1.05,0.34,-1.52],[-1.05,0.34,-1.52]].forEach(([wx,wy,wz]) => {
-    const t = new THREE.Mesh(_cyl(0.34,0.34,0.25,16), mTyre);
+  [[1.05,0.34,1.45],[-1.05,0.34,1.45],[1.05,0.34,-1.52],[-1.05,0.34,-1.52]].forEach(([wx,wy,wz])=>{
+    const t=new THREE.Mesh(_cyl(0.34,0.34,0.24,12),mTyre);
     t.rotation.z=Math.PI/2; t.position.set(wx,wy,wz); g.add(t);
   });
 
-  // Underglow + body glow
-  const glow = new THREE.PointLight(accentColor, 2.5, 12);
-  glow.position.set(0,1,0); g.add(glow);
-  const ug = new THREE.PointLight(accentColor, 1.5, 5);
-  ug.position.set(0,-0.1,0); g.add(ug);
+  const gl=new THREE.PointLight(accentColor,2.0,8);
+  gl.position.set(0,0.8,0); g.add(gl);
 
   return g;
 }
 
-// NPC configurations — routes all on-road waypoints
-const NPC_DEFS = [
-  { color:0xcc2222, accent:0xff5555,
-    waypoints:[[-38,-38],[38,-38],[38,38],[-38,38]], loop:true,  speed:0.18 },
-  { color:0x1166dd, accent:0x44aaff,
-    waypoints:[[0,-60],[0,60]],                       loop:false, speed:0.15 },
-  { color:0x22aa44, accent:0x44ff88,
-    waypoints:[[-60,0],[60,0]],                       loop:false, speed:0.17 },
-  { color:0xdd9900, accent:0xffcc33,
-    waypoints:[[38,38],[38,-38],[-38,-38],[-38,38]],  loop:true,  speed:0.14 },
+const NPC_DEFS=[
+  {color:0xcc2222,accent:0xff5555,waypoints:[[-38,-38],[38,-38],[38,38],[-38,38]],loop:true, speed:0.18},
+  {color:0x1166dd,accent:0x44aaff,waypoints:[[0,-60],[0,60]],                    loop:false,speed:0.15},
+  {color:0x22aa44,accent:0x44ff88,waypoints:[[-60,0],[60,0]],                    loop:false,speed:0.17},
+  {color:0xdd9900,accent:0xffcc33,waypoints:[[38,38],[38,-38],[-38,-38],[-38,38]],loop:true, speed:0.14},
 ];
-
-const npcs = NPC_DEFS.map((def,i) => {
-  // Offset starting positions so NPC cars don't spawn on top of each other
-  const offsets = [[0,0],[0,20],[10,0],[0,-20]];
-  const [ox,oz] = offsets[i];
-  const wp0 = def.waypoints[0];
-  const car = buildNPCCar(def.color, def.accent);
-  car.position.set(wp0[0]+ox, 0, wp0[1]+oz);
-  scene.add(car);
-  return {
-    mesh:car,
-    waypoints: def.waypoints.map(([x,z]) => new THREE.Vector3(x,0,z)),
-    speed: def.speed, loop: def.loop,
-    wpIdx: 0, wpDir: 1,
-  };
+const offsets=[[0,0],[0,20],[10,0],[0,-20]];
+const npcs=NPC_DEFS.map((def,i)=>{
+  const car=buildNPCCar(def.color,def.accent);
+  const [ox,oz]=offsets[i], wp0=def.waypoints[0];
+  car.position.set(wp0[0]+ox,0,wp0[1]+oz); scene.add(car);
+  return { mesh:car, waypoints:def.waypoints.map(([x,z])=>new THREE.Vector3(x,0,z)),
+           speed:def.speed, loop:def.loop, wpIdx:0, wpDir:1 };
 });
 
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════
 // PEDESTRIANS
-// ══════════════════════════════════════════════════════
-function mkPed(skinCol, coatCol) {
-  const g = new THREE.Group();
-  const skin = stdMat({color:skinCol, rou:0.85});
-  const coat = stdMat({color:coatCol, rou:0.9, met:0.05});
-  const pant = stdMat({color:(coatCol & 0x3f3f3f), rou:0.9});
-
-  const lLeg = addMesh(_box(0.15,0.44,0.15), pant,  -0.11,0.55,0, 0, g);
-  const rLeg = addMesh(_box(0.15,0.44,0.15), pant,   0.11,0.55,0, 0, g);
-  addMesh(_box(0.4,0.56,0.24), coat, 0,1.05,0, 0, g);
-  const lArm = addMesh(_box(0.13,0.40,0.13), skin, -0.29,1.05,0, 0, g);
-  const rArm = addMesh(_box(0.13,0.40,0.13), skin,  0.29,1.05,0, 0, g);
-  addMesh(_sph(0.22,8,6), skin, 0,1.60,0, 0, g);
-
-  return {group:g, lLeg, rLeg, lArm, rArm};
+// ═══════════════════════════════════════════
+function mkPed(skinCol,coatCol){
+  const g=new THREE.Group();
+  const skin=lam(skinCol); const coat=lam(coatCol); const pant=lam(coatCol&0x3f3f3f);
+  const lLeg=addMesh(_box(0.15,0.44,0.15),pant,-0.11,0.55,0,0,g);
+  const rLeg=addMesh(_box(0.15,0.44,0.15),pant, 0.11,0.55,0,0,g);
+  addMesh(_box(0.4,0.56,0.24),coat,0,1.05,0,0,g);
+  const lArm=addMesh(_box(0.13,0.40,0.13),skin,-0.29,1.05,0,0,g);
+  const rArm=addMesh(_box(0.13,0.40,0.13),skin, 0.29,1.05,0,0,g);
+  addMesh(_sph(0.22,6,5),skin,0,1.60,0,0,g);
+  return {group:g,lLeg,rLeg,lArm,rArm};
 }
-
-const SKIN_COLS = [0xffcc99, 0xd4956a, 0x8b5e3c, 0xffe5cc, 0xc47c4a, 0xfae0c8];
-const COAT_COLS = [0x223366, 0x662222, 0x226622, 0x553311, 0x334455, 0x552244, 0x223344, 0x664422];
-
-const PED_ROUTES = [
-  {axis:'z', fixedX: 6.5, minV:-32,maxV:32, spd:0.040},
-  {axis:'z', fixedX:-6.5, minV:-28,maxV:28, spd:0.035},
-  {axis:'z', fixedX: 6.5, minV:-30,maxV:30, spd:0.045, phase:16},
-  {axis:'z', fixedX:-6.5, minV:-25,maxV:25, spd:0.030, phase:8},
-  {axis:'x', fixedZ: 6.5, minV:-30,maxV:30, spd:0.040},
-  {axis:'x', fixedZ:-6.5, minV:-26,maxV:26, spd:0.038},
-  {axis:'x', fixedZ: 6.5, minV:-28,maxV:28, spd:0.042, phase:14},
-  {axis:'x', fixedZ:-6.5, minV:-22,maxV:22, spd:0.033},
+const SKIN=[0xffcc99,0xd4956a,0x8b5e3c,0xffe5cc,0xc47c4a,0xfae0c8];
+const COAT=[0x223366,0x662222,0x226622,0x553311,0x334455,0x552244,0x223344,0x664422];
+const PED_ROUTES=[
+  {axis:'z',fixedX: 6.5,minV:-32,maxV:32,spd:0.040},
+  {axis:'z',fixedX:-6.5,minV:-28,maxV:28,spd:0.035},
+  {axis:'z',fixedX: 6.5,minV:-30,maxV:30,spd:0.045,phase:16},
+  {axis:'z',fixedX:-6.5,minV:-25,maxV:25,spd:0.030,phase:8},
+  {axis:'x',fixedZ: 6.5,minV:-30,maxV:30,spd:0.040},
+  {axis:'x',fixedZ:-6.5,minV:-26,maxV:26,spd:0.038},
+  {axis:'x',fixedZ: 6.5,minV:-28,maxV:28,spd:0.042,phase:14},
+  {axis:'x',fixedZ:-6.5,minV:-22,maxV:22,spd:0.033},
 ];
-
-const peds = PED_ROUTES.map((r,i) => {
-  const ped = mkPed(SKIN_COLS[i % SKIN_COLS.length], COAT_COLS[i % COAT_COLS.length]);
-  const startV = r.minV + (r.phase || 0);
-  ped.pos = Math.min(r.maxV, Math.max(r.minV, startV));
-  ped.dir   = 1;
-  ped.route = r;
-  const x = r.axis==='x' ? ped.pos : r.fixedX;
-  const z = r.axis==='z' ? ped.pos : r.fixedZ;
-  ped.group.position.set(x,0,z);
-  scene.add(ped.group);
-  return ped;
+const peds=PED_ROUTES.map((r,i)=>{
+  const ped=mkPed(SKIN[i%SKIN.length],COAT[i%COAT.length]);
+  const sv=r.minV+(r.phase||0);
+  ped.pos=Math.min(r.maxV,Math.max(r.minV,sv)); ped.dir=1; ped.route=r;
+  const x=r.axis==='x'?ped.pos:r.fixedX, z=r.axis==='z'?ped.pos:r.fixedZ;
+  ped.group.position.set(x,0,z); scene.add(ped.group); return ped;
 });
 
-// ══════════════════════════════════════════════════════
-// PLAYER PHYSICS STATE
-// ══════════════════════════════════════════════════════
-const pos     = new THREE.Vector3(0,0,8);
-let speed     = 0, heading = 0;
-const MAX_SPD = 0.32, ACCEL = 0.009, FRICTION = 0.94, TURN = 0.038;
-const BOUND   = 92;
-
-// Keyboard
-const keys = {}, mkeys = {};
-document.addEventListener('keydown', e => {
-  keys[e.code] = true;
-  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault();
+// ═══════════════════════════════════════════
+// PHYSICS
+// ═══════════════════════════════════════════
+const pos=new THREE.Vector3(0,0,8);
+let speed=0,heading=0;
+const MAX=0.32,ACC=0.009,FRI=0.94,TURN=0.038,BOUND=92;
+const keys={},mk2={};
+document.addEventListener('keydown',e=>{
+  keys[e.code]=true;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
 });
-document.addEventListener('keyup', e => keys[e.code] = false);
-
-// Mobile buttons
-['up','down','left','right'].forEach(d => {
-  const el = document.getElementById('mk-'+d);
-  if(!el) return;
-  el.addEventListener('touchstart', e => { mkeys[d]=true; e.preventDefault(); }, {passive:false});
-  el.addEventListener('touchend',   ()  => mkeys[d]=false);
-  el.addEventListener('mousedown',  ()  => mkeys[d]=true);
-  el.addEventListener('mouseup',    ()  => mkeys[d]=false);
+document.addEventListener('keyup',e=>keys[e.code]=false);
+['up','down','left','right'].forEach(d=>{
+  const el=document.getElementById('mk-'+d); if(!el)return;
+  el.addEventListener('touchstart',e=>{mk2[d]=true;e.preventDefault();},{passive:false});
+  el.addEventListener('touchend',()=>mk2[d]=false);
+  el.addEventListener('mousedown',()=>mk2[d]=true);
+  el.addEventListener('mouseup',()=>mk2[d]=false);
 });
 
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════
 // MINIMAP
-// ══════════════════════════════════════════════════════
-const mmCtx = document.getElementById('mmCv').getContext('2d');
-const MM=104, MMS=0.58;
-
-function drawMinimap() {
+// ═══════════════════════════════════════════
+const mmCtx=document.getElementById('mmCv').getContext('2d');
+const MM=104,MMS=0.58;
+function drawMinimap(){
   mmCtx.clearRect(0,0,MM,MM);
   mmCtx.fillStyle='rgba(2,2,9,0.92)'; mmCtx.fillRect(0,0,MM,MM);
-  // Roads
   mmCtx.strokeStyle='rgba(255,255,255,0.08)'; mmCtx.lineWidth=4;
-  [-ROAD_OFFSET,0,ROAD_OFFSET].forEach(r => {
+  [-RO,0,RO].forEach(r=>{
     const p=MM/2+r*MMS;
-    mmCtx.beginPath(); mmCtx.moveTo(p,0); mmCtx.lineTo(p,MM); mmCtx.stroke();
-    mmCtx.beginPath(); mmCtx.moveTo(0,p); mmCtx.lineTo(MM,p); mmCtx.stroke();
+    mmCtx.beginPath();mmCtx.moveTo(p,0);mmCtx.lineTo(p,MM);mmCtx.stroke();
+    mmCtx.beginPath();mmCtx.moveTo(0,p);mmCtx.lineTo(MM,p);mmCtx.stroke();
   });
-  // NPCs
-  npcs.forEach((n,i) => {
-    const c = new THREE.Color(NPC_DEFS[i].color);
+  npcs.forEach((n,i)=>{
+    const c=new THREE.Color(NPC_DEFS[i].color);
     mmCtx.beginPath();
-    mmCtx.arc(MM/2+n.mesh.position.x*MMS, MM/2+n.mesh.position.z*MMS, 2.8, 0, Math.PI*2);
+    mmCtx.arc(MM/2+n.mesh.position.x*MMS,MM/2+n.mesh.position.z*MMS,2.8,0,Math.PI*2);
     mmCtx.fillStyle=`rgb(${(c.r*255)|0},${(c.g*255)|0},${(c.b*255)|0})`; mmCtx.fill();
   });
-  // Player (gold rectangle oriented by heading)
   mmCtx.save();
-  mmCtx.translate(MM/2+pos.x*MMS, MM/2+pos.z*MMS);
-  mmCtx.rotate(heading);
-  mmCtx.fillStyle='#c9a84c';
-  mmCtx.fillRect(-3,-5,6,10);
+  mmCtx.translate(MM/2+pos.x*MMS,MM/2+pos.z*MMS);
+  mmCtx.rotate(heading); mmCtx.fillStyle='#c9a84c'; mmCtx.fillRect(-3,-5,6,10);
   mmCtx.restore();
-  // Border
   mmCtx.strokeStyle='rgba(201,168,76,0.28)'; mmCtx.lineWidth=1; mmCtx.strokeRect(0,0,MM,MM);
 }
 
-// ══════════════════════════════════════════════════════
-// TITLE SCREEN
-// ══════════════════════════════════════════════════════
-document.getElementById('startBtn').addEventListener('click', () => {
-  const ts = document.getElementById('title-screen');
-  ts.classList.add('fade');
-  setTimeout(() => ts.style.display='none', 950);
+// ═══════════════════════════════════════════
+// START BUTTON
+// ═══════════════════════════════════════════
+document.getElementById('startBtn').addEventListener('click',()=>{
+  const ts=document.getElementById('title-screen');
+  ts.classList.add('fade'); setTimeout(()=>ts.style.display='none',950);
 });
 
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════
 // MAIN LOOP
-// ══════════════════════════════════════════════════════
-let t = 0;
+// ═══════════════════════════════════════════
+let t=0, mmTick=0;
 
-function loop() {
+function loop(){
   requestAnimationFrame(loop);
-  t += 0.016;
+  t+=0.016;
 
-  // ── Input ──
-  const fwd = keys['ArrowUp']    || keys['KeyW'] || mkeys['up'];
-  const bwd = keys['ArrowDown']  || keys['KeyS'] || mkeys['down'];
-  const lft = keys['ArrowLeft']  || keys['KeyA'] || mkeys['left'];
-  const rgt = keys['ArrowRight'] || keys['KeyD'] || mkeys['right'];
+  const fwd=keys['ArrowUp']   ||keys['KeyW']||mk2['up'];
+  const bwd=keys['ArrowDown'] ||keys['KeyS']||mk2['down'];
+  const lft=keys['ArrowLeft'] ||keys['KeyA']||mk2['left'];
+  const rgt=keys['ArrowRight']||keys['KeyD']||mk2['right'];
 
-  if (fwd)      speed = Math.min(speed+ACCEL,    MAX_SPD);
-  else if (bwd) speed = Math.max(speed-ACCEL*0.78,-MAX_SPD*0.42);
-  else          speed *= FRICTION;
+  if(fwd)      speed=Math.min(speed+ACC,MAX);
+  else if(bwd) speed=Math.max(speed-ACC*0.78,-MAX*0.42);
+  else         speed*=FRI;
 
-  if (Math.abs(speed) > 0.003) {
-    const tf = Math.min(Math.abs(speed)/MAX_SPD, 1) * TURN;
-    if (lft) heading += tf * Math.sign(speed);
-    if (rgt) heading -= tf * Math.sign(speed);
+  if(Math.abs(speed)>0.003){
+    const tf=Math.min(Math.abs(speed)/MAX,1)*TURN;
+    if(lft)heading+=tf*Math.sign(speed);
+    if(rgt)heading-=tf*Math.sign(speed);
   }
 
-  pos.x = Math.max(-BOUND, Math.min(BOUND, pos.x + Math.sin(heading)*speed));
-  pos.z = Math.max(-BOUND, Math.min(BOUND, pos.z + Math.cos(heading)*speed));
+  pos.x=Math.max(-BOUND,Math.min(BOUND,pos.x+Math.sin(heading)*speed));
+  pos.z=Math.max(-BOUND,Math.min(BOUND,pos.z+Math.cos(heading)*speed));
 
-  playerCar.position.set(pos.x, 0, pos.z);
-  playerCar.rotation.y = heading;
-  // Subtle body roll on steering
-  const roll = (lft ? 0.045 : rgt ? -0.045 : 0) * Math.min(Math.abs(speed)/MAX_SPD, 1);
-  playerCar.rotation.z += (roll - playerCar.rotation.z) * 0.10;
+  playerCar.position.set(pos.x,0,pos.z);
+  playerCar.rotation.y=heading;
+  const lean=(lft?0.045:rgt?-0.045:0)*Math.min(Math.abs(speed)/MAX,1);
+  playerCar.rotation.z+=(lean-playerCar.rotation.z)*0.10;
 
-  // ── Camera ──
-  const spRatio = Math.abs(speed)/MAX_SPD;
-  const camDist = 11 + spRatio*12;
-  const camH    =  5 + spRatio*4;
+  const sr=Math.abs(speed)/MAX;
+  const camDist=11+sr*12, camH=5+sr*4;
   camera.position.lerp(new THREE.Vector3(
-    pos.x - Math.sin(heading)*camDist,
-    pos.y + camH,
-    pos.z - Math.cos(heading)*camDist
-  ), 0.07);
-  camera.lookAt(
-    pos.x + Math.sin(heading)*4,
-    pos.y + 1.4,
-    pos.z + Math.cos(heading)*4
-  );
+    pos.x-Math.sin(heading)*camDist, pos.y+camH, pos.z-Math.cos(heading)*camDist
+  ),0.07);
+  camera.lookAt(pos.x+Math.sin(heading)*4, pos.y+1.4, pos.z+Math.cos(heading)*4);
 
-  // ── NPC AI ──
-  npcs.forEach(npc => {
-    const wp   = npc.waypoints[npc.wpIdx];
-    const dx   = wp.x - npc.mesh.position.x;
-    const dz   = wp.z - npc.mesh.position.z;
-    const dist = Math.sqrt(dx*dx + dz*dz);
-
-    if (dist < 2.0) {
-      npc.wpIdx += npc.wpDir;
-      if (npc.loop) {
-        if (npc.wpIdx >= npc.waypoints.length) npc.wpIdx = 0;
-        if (npc.wpIdx < 0)                     npc.wpIdx = npc.waypoints.length-1;
-      } else {
-        if (npc.wpIdx >= npc.waypoints.length) { npc.wpIdx = npc.waypoints.length-2; npc.wpDir=-1; }
-        if (npc.wpIdx < 0)                     { npc.wpIdx = 1; npc.wpDir=1; }
+  npcs.forEach(npc=>{
+    const wp=npc.waypoints[npc.wpIdx];
+    const dx=wp.x-npc.mesh.position.x, dz=wp.z-npc.mesh.position.z;
+    const dist=Math.sqrt(dx*dx+dz*dz);
+    if(dist<2.0){
+      npc.wpIdx+=npc.wpDir;
+      if(npc.loop){
+        if(npc.wpIdx>=npc.waypoints.length)npc.wpIdx=0;
+        if(npc.wpIdx<0)npc.wpIdx=npc.waypoints.length-1;
+      }else{
+        if(npc.wpIdx>=npc.waypoints.length){npc.wpIdx=npc.waypoints.length-2;npc.wpDir=-1;}
+        if(npc.wpIdx<0){npc.wpIdx=1;npc.wpDir=1;}
       }
-    } else {
-      const angle = Math.atan2(dx,dz);
-      npc.mesh.rotation.y = angle;
-      npc.mesh.position.x += (dx/dist)*npc.speed;
-      npc.mesh.position.z += (dz/dist)*npc.speed;
+    }else{
+      const ang=Math.atan2(dx,dz);
+      npc.mesh.rotation.y=ang;
+      npc.mesh.position.x+=(dx/dist)*npc.speed;
+      npc.mesh.position.z+=(dz/dist)*npc.speed;
     }
   });
 
-  // ── Pedestrians ──
-  peds.forEach((ped,i) => {
-    const r = ped.route;
-    ped.pos += r.spd * ped.dir;
-    if (ped.pos > r.maxV) { ped.pos = r.maxV; ped.dir=-1; }
-    if (ped.pos < r.minV) { ped.pos = r.minV; ped.dir= 1; }
-
-    if (r.axis==='z') {
-      ped.group.position.set(r.fixedX, 0, ped.pos);
-      ped.group.rotation.y = ped.dir>0 ? Math.PI : 0;
-    } else {
-      ped.group.position.set(ped.pos, 0, r.fixedZ);
-      ped.group.rotation.y = ped.dir>0 ? Math.PI/2 : -Math.PI/2;
+  peds.forEach((ped,i)=>{
+    const r=ped.route;
+    ped.pos+=r.spd*ped.dir;
+    if(ped.pos>r.maxV){ped.pos=r.maxV;ped.dir=-1;}
+    if(ped.pos<r.minV){ped.pos=r.minV;ped.dir= 1;}
+    if(r.axis==='z'){
+      ped.group.position.set(r.fixedX,0,ped.pos);
+      ped.group.rotation.y=ped.dir>0?Math.PI:0;
+    }else{
+      ped.group.position.set(ped.pos,0,r.fixedZ);
+      ped.group.rotation.y=ped.dir>0?Math.PI/2:-Math.PI/2;
     }
-
-    // Walking animation
-    const ph = t*4.5 + i*1.3;
-    ped.lLeg.rotation.x =  Math.sin(ph)*0.45;
-    ped.rLeg.rotation.x = -Math.sin(ph)*0.45;
-    ped.lArm.rotation.x = -Math.sin(ph)*0.40;
-    ped.rArm.rotation.x =  Math.sin(ph)*0.40;
-    ped.group.position.y = Math.abs(Math.sin(ph))*0.05; // head-bob
+    const ph=t*4.5+i*1.3;
+    ped.lLeg.rotation.x= Math.sin(ph)*0.45;
+    ped.rLeg.rotation.x=-Math.sin(ph)*0.45;
+    ped.lArm.rotation.x=-Math.sin(ph)*0.40;
+    ped.rArm.rotation.x= Math.sin(ph)*0.40;
+    ped.group.position.y=Math.abs(Math.sin(ph))*0.05;
   });
 
-  // ── HUD ──
-  document.getElementById('spd-val').textContent = (Math.abs(speed)*310)|0;
-  drawMinimap();
+  document.getElementById('spd-val').textContent=(Math.abs(speed)*310)|0;
+
+  if(++mmTick%3===0) drawMinimap();
 
   renderer.render(scene, camera);
 }
